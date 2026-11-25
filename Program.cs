@@ -15,13 +15,19 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // Inyección de dependencias
-builder.Services.AddScoped<IMisionRepository, MisionSQLRepository>();
+// builder.Services.AddScoped<IMisionRepository, MisionSQLRepository>();
+builder.Services.AddScoped<IMisionRepository, MisionPostgreSQLRepository>();
 builder.Services.AddScoped<IMisionService, MisionService>();
 //Configuracion DE SQL Server
-
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(
-            builder.Configuration.GetConnectionString("SqlServerConnection")
+// builder.Services.AddDbContext<AppDbContext>(options =>
+//     options.UseSqlServer(
+//             builder.Configuration.GetConnectionString("SqlServerConnection")
+//     )
+// );
+//Configuración de PostgreSQL
+builder.Services.AddDbContext<PostgreSQLDbContext>(options =>
+    options.UseNpgsql(
+            builder.Configuration.GetConnectionString("PostgreSQLConnection")
     )
 );
 //Configuracion de JWT
@@ -86,3 +92,4 @@ app.Run();
 //dotnet add package Microsft.EntityFrameworkCore.Design
 //dotnet tool install --global dotnet-ef --version 10.0.*
 //dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer --version "10.0*"
+//dotnet add package Npsql.EntityFrameworkCore.PostgreSQL --version 10.0.*
